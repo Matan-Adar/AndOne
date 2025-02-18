@@ -1,6 +1,6 @@
 import 'package:and_one/controllers/favorite_team_controller.dart';
 import 'package:and_one/models/game.dart';
-import 'package:and_one/pages/entry_page.dart';
+import 'package:and_one/pages/countries_page.dart';
 import 'package:and_one/pages/game_page.dart';
 import 'package:and_one/services/api_service.dart';
 import 'package:and_one/tiles/game_tile.dart';
@@ -39,7 +39,7 @@ class HomePage extends StatelessWidget {
             padding: const EdgeInsets.all(8.0),
             child: IconButton(
               onPressed: () {
-                Get.to(() => EntryPage());
+                Get.to(() => CountriesPage());
               },
               icon: Icon(Icons.add),
               color: Colors.white,

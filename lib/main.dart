@@ -1,5 +1,5 @@
 import 'package:and_one/pages/bottom_bar_page.dart';
-import 'package:and_one/pages/entry_page.dart';
+import 'package:and_one/pages/on_boarding_page.dart';
 import 'package:flutter/material.dart';
 import 'package:device_preview/device_preview.dart';
 import 'package:get_storage/get_storage.dart';
@@ -22,7 +22,7 @@ class MyApp extends StatelessWidget {
 
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      home: favoriteTeams.isEmpty ? EntryPage() : BottomBarPage(),
+      home: favoriteTeams.isEmpty ? OnboardingPage() : BottomBarPage(),
     );
   }
 }

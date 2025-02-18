@@ -22,9 +22,11 @@ class TeamPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black87,
+      backgroundColor: Colors.black54,
       appBar: AppBar(
+        foregroundColor: Colors.white,
         title: Text("Teams"),
+        backgroundColor: Colors.transparent,
         actions: [
           GestureDetector(
             onTap: () {
@@ -33,7 +35,7 @@ class TeamPage extends StatelessWidget {
             child: Container(
               margin: EdgeInsets.only(right: 15),
               child: Text(
-                "Skip",
+                "Done",
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 16,

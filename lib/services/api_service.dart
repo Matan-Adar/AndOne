@@ -206,7 +206,7 @@ class ApiService {
               homeTeamName: game["strHomeTeam"],
               awayTeamName: game["strAwayTeam"],
               gameDate: formatDate(game["dateEvent"]),
-              gameTime: game["strTime"],
+              gameTime: formatTime(game["strTime"]),
               homeScore: game["intHomeScore"],
               awayScore: game["intAwayScore"],
               quartersResults: manageGameResults(game["strResult"]),
@@ -228,6 +228,12 @@ class ApiService {
   static String formatDate(String dateString) {
     DateTime date = DateTime.parse(dateString); // Convert to DateTime
     return DateFormat("dd/MM/yyyy").format(date); // Format to dd/MMM/yyyy
+  }
+
+  static String formatTime(String timeString) {
+    DateTime time =
+        DateTime.parse("2000-01-01 $timeString").add(Duration(hours: 2));
+    return "${time.hour}:${time.minute.toString().padLeft(2, '0')}";
   }
 
   static Map<String, List<String>> manageGameResults(dynamic gameResults) {

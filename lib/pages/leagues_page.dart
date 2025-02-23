@@ -2,7 +2,7 @@ import 'package:and_one/models/country.dart';
 import 'package:and_one/models/league.dart';
 import 'package:and_one/pages/bottom_bar_page.dart';
 import 'package:and_one/pages/home_page.dart';
-import 'package:and_one/pages/team_page.dart';
+import 'package:and_one/pages/teams_page.dart';
 import 'package:and_one/services/api_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -49,7 +49,7 @@ class LeaguesPage extends StatelessWidget {
                   itemCount: leagues.length,
                   itemBuilder: (context, index) => GestureDetector(
                         onTap: () {
-                          Get.to(() => TeamPage(
+                          Get.to(() => TeamsPage(
                                 league: leagues[index],
                               ));
                         },

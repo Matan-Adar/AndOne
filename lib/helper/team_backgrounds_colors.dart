@@ -35,4 +35,10 @@ class TeamBackgroundsColors {
     "Utah Jazz": Colors.blue.shade900,
     "Washington Wizards": Colors.blue.shade800,
   };
+
+  static Color colorFromHex(String hexColor) {
+    hexColor = hexColor.replaceFirst('#', ''); // Remove the '#' if present
+    return Color(
+        int.parse('0xFF$hexColor')); // Add opacity (FF for full opacity)
+  }
 }

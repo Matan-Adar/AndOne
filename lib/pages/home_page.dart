@@ -1,4 +1,5 @@
 import 'package:and_one/controllers/favorite_team_controller.dart';
+import 'package:and_one/helper/game_helper_functions.dart';
 import 'package:and_one/models/game.dart';
 import 'package:and_one/pages/countries_page.dart';
 import 'package:and_one/pages/game_page.dart';
@@ -6,26 +7,42 @@ import 'package:and_one/services/api_service.dart';
 import 'package:and_one/tiles/game_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:grouped_list/grouped_list.dart';
 
 class HomePage extends StatelessWidget {
   HomePage({super.key});
 
   final FavoriteTeamsController controller = Get.put(FavoriteTeamsController());
+  final ScrollController _scrollController = ScrollController();
 
-  List<Game> last5games = [];
-
-  // Future<void> getTeams() async {
-
-  //   //nbaTeams = await ApiService.getTeamsDataFromApi(league.name);
-  // }
-
-  Future getLast5GamesByTeam() async {
-    //List<Team> favoriteTeams = controller.getFavoriteTeams();
-
-    for (int i = 0; i < controller.favoriteTeams.length; i++) {
-      last5games += await ApiService.getLast5GamesByTeamDataFromApi(
-          controller.favoriteTeams[i].id);
+  Future<List<Game>> getLast5GamesByTeam() async {
+    List<Game> gamesOfFavoritedTeams = [];
+    for (var team in controller.favoriteTeams) {
+      gamesOfFavoritedTeams +=
+          await ApiService.getLast5GamesByTeamDataFromApi(team.id);
     }
+
+    return gamesOfFavoritedTeams;
+  }
+
+  Future<void> _scrollToToday(List<Game> games) async {
+    if (games.isEmpty) return;
+
+    List<DateTime> sortedDates =
+        games.map((game) => DateTime.parse(game.gameDate)).toSet().toList();
+
+    DateTime today = DateTime.now();
+    DateTime? closestDate = sortedDates.firstWhere(
+      (date) => date.isAtSameMomentAs(today) || date.isAfter(today),
+      orElse: () => sortedDates.last,
+    );
+
+    int index = sortedDates.indexOf(closestDate);
+    double offset = index * 250;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _scrollController.jumpTo(offset);
+    });
   }
 
   @override
@@ -51,21 +68,47 @@ class HomePage extends StatelessWidget {
           future: getLast5GamesByTeam(),
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.done) {
-              return ListView.builder(
-                itemCount: last5games.length,
-                itemBuilder: (context, index) => GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => GamePage(
-                            game: last5games[index],
-                          ),
-                        ),
-                      );
-                    },
-                    child: Gametile(game: last5games[index])),
+              List<Game> data = snapshot.data!;
+              _scrollToToday(data);
+              return GroupedListView<Game, String>(
+                controller: _scrollController,
+                elements: data,
+                groupBy: (game) => game.gameDate,
+                groupSeparatorBuilder: (String date) => Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Center(
+                    child: Text(
+                      "- - - - - ${GameHelperFunctions.checkTodayDateForUI(date)} - - - - -",
+                      style: TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.bold,
+                          color: const Color.fromARGB(255, 91, 128, 230)
+                              .withOpacity(0.5)),
+                    ),
+                  ),
+                ),
+                itemBuilder: (context, Game game) => GestureDetector(
+                  onTap: () => Get.to(() => GamePage(game: game)),
+                  child: GameTile(game: game),
+                ),
               );
+
+              // return ListView.builder(
+              //   controller: _scrollController,
+              //   itemCount: last5games.length,
+              //   itemBuilder: (context, index) => GestureDetector(
+              //       onTap: () {
+              //         Navigator.push(
+              //           context,
+              //           MaterialPageRoute(
+              //             builder: (context) => GamePage(
+              //               game: last5games[index],
+              //             ),
+              //           ),
+              //         );
+              //       },
+              //       child: Gametile(game: last5games[index])),
+              // );
             } else {
               return Center(
                 child: CircularProgressIndicator(),

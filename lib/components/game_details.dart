@@ -1,8 +1,11 @@
+import 'package:and_one/helper/game_helper_functions.dart';
 import 'package:flutter/material.dart';
 
 class GameDetails extends StatelessWidget {
   const GameDetails({
     super.key,
+    required this.leagueName,
+    required this.leagueImg,
     required this.date,
     required this.time,
     required this.homeScore,
@@ -10,6 +13,8 @@ class GameDetails extends StatelessWidget {
     required this.courtPlayed,
   });
 
+  final String leagueName;
+  final String leagueImg;
   final String date;
   final String time;
   final String homeScore;
@@ -23,7 +28,7 @@ class GameDetails extends StatelessWidget {
       children: [
         //date and time
         Text(
-          date,
+          GameHelperFunctions.formatDate(date, "dd/MM/yyyy"),
           style: TextStyle(
             color: Colors.grey,
           ),

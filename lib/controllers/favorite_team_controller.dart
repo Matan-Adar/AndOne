@@ -14,10 +14,11 @@ class FavoriteTeamsController extends GetxController {
   }
 
   void loadFavorites() {
-    List<dynamic>? storedData = box.read<List>('favoriteTeams');
+    var storedData = box.read<List<dynamic>>('favoriteTeams');
     if (storedData != null) {
-      favoriteTeams.value =
-          storedData.map((team) => Team.fromJson(team)).toList();
+      favoriteTeams.value = storedData
+          .map((team) => Team.fromJson(team as Map<String, dynamic>))
+          .toList();
     }
   }
 
@@ -29,16 +30,6 @@ class FavoriteTeamsController extends GetxController {
     }
     box.write('favoriteTeams', favoriteTeams.map((t) => t.toJson()).toList());
   }
-
-  // List<Team> getFavoriteTeams() {
-  //   List<dynamic>? storedData = box.read<List>('favoriteTeams');
-
-  //   if (storedData == null) return [];
-
-  //   return storedData
-  //       .map((team) => Team.fromJson(team as Map<String, dynamic>))
-  //       .toList();
-  // }
 
   bool isTeamFavorited(Team team) {
     return favoriteTeams.any((t) => t.id == team.id);

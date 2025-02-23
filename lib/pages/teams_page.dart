@@ -7,16 +7,16 @@ import 'package:and_one/services/api_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class TeamPage extends StatelessWidget {
+class TeamsPage extends StatelessWidget {
   final League league;
-  TeamPage({super.key, required this.league});
+  TeamsPage({super.key, required this.league});
 
   final FavoriteTeamsController controller = Get.put(FavoriteTeamsController());
 
   List<Team> nbaTeams = [];
 
   Future<void> getTeams() async {
-    nbaTeams = await ApiService.getTeamsDataFromApi(league.name);
+    nbaTeams = await ApiService.getTeamsByLeagueFromApi(league.name);
   }
 
   @override

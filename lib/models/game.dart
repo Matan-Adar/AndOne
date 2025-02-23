@@ -3,6 +3,8 @@ class Game {
   final String gameEventName;
   final String homeTeamName;
   final String awayTeamName;
+  final String leagueName;
+  final String leagueImg;
   final String gameDate;
   final String gameTime;
   final String homeScore;
@@ -18,6 +20,8 @@ class Game {
     required this.gameEventName,
     required this.homeTeamName,
     required this.awayTeamName,
+    required this.leagueName,
+    required this.leagueImg,
     required this.gameDate,
     required this.gameTime,
     required this.homeScore,

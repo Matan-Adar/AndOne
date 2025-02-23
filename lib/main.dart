@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await GetStorage.init(); // Initialize local storage
+
   runApp(DevicePreview(builder: (context) => const MyApp()));
 }
 

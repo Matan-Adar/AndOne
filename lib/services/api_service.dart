@@ -1,12 +1,12 @@
 import 'dart:convert';
 
+import 'package:and_one/helper/game_helper_functions.dart';
 import 'package:and_one/models/country.dart';
 import 'package:and_one/models/league.dart';
 import 'package:and_one/models/game.dart';
 import 'package:and_one/models/player.dart';
 import 'package:and_one/models/team.dart';
 import 'package:http/http.dart' as http;
-import 'package:intl/intl.dart';
 
 class ApiService {
   static Future getAllCountries() async {
@@ -94,7 +94,7 @@ class ApiService {
     "Washington Wizards": "30",
   };
 
-  static Future getTeamsDataFromApi(String leagueName) async {
+  static Future getTeamsByLeagueFromApi(String leagueName) async {
     try {
       var response = await http.get(Uri.parse(
           "https://www.thesportsdb.com/api/v1/json/3/search_all_teams.php?l=${leagueName}"));
@@ -109,8 +109,34 @@ class ApiService {
               name: team["strTeam"],
               stadium: team["strStadium"],
               badgeImg: team["strBadge"],
+              country: team["strCountry"],
             ),
           ),
+        );
+      } else {
+        return [];
+      }
+    } catch (e) {
+      print(e);
+    }
+  }
+
+  static Future getTeamDetailsFromApi(String teamName) async {
+    try {
+      var response = await http.get(Uri.parse(
+          "https://www.thesportsdb.com/api/v1/json/3/searchteams.php?t=$teamName"));
+      if (response.statusCode == 200) {
+        var data = jsonDecode(response.body)["teams"][0];
+
+        return Team(
+          id: data["idTeam"],
+          name: data["strTeam"],
+          stadium: data["strStadium"],
+          badgeImg: data["strBadge"],
+          country: data["strCountry"],
+          color1: data["strColour1"] ?? "",
+          color2: data["strColour2"] ?? "",
+          color3: data["strColour3"] ?? "",
         );
       } else {
         return [];
@@ -164,6 +190,7 @@ class ApiService {
                 team: playerInfo["strTeam"],
                 born: playerInfo["dateBorn"] ?? "",
                 position: playerInfo["strPosition"] ?? "",
+                jerseyNumber: playerInfo["strNumber"] ?? "",
                 height: player["strHeight"] ?? "",
                 weight: player["strWeight"] ?? "",
               ));
@@ -205,11 +232,14 @@ class ApiService {
               gameEventName: game["strEvent"],
               homeTeamName: game["strHomeTeam"],
               awayTeamName: game["strAwayTeam"],
-              gameDate: formatDate(game["dateEvent"]),
-              gameTime: formatTime(game["strTime"]),
+              leagueName: game["strLeague"],
+              leagueImg: game["strLeagueBadge"],
+              gameDate: game["dateEvent"],
+              gameTime: GameHelperFunctions.formatTime(game["strTime"]),
               homeScore: game["intHomeScore"],
               awayScore: game["intAwayScore"],
-              quartersResults: manageGameResults(game["strResult"]),
+              quartersResults:
+                  GameHelperFunctions.manageGameResults(game["strResult"]),
               homeBadgeImg: game["strHomeTeamBadge"],
               awayBadgeImg: game["strAwayTeamBadge"],
               courtPlayed: game["strVenue"] ?? "",
@@ -223,34 +253,5 @@ class ApiService {
     } catch (e) {
       print(e);
     }
-  }
-
-  static String formatDate(String dateString) {
-    DateTime date = DateTime.parse(dateString); // Convert to DateTime
-    return DateFormat("dd/MM/yyyy").format(date); // Format to dd/MMM/yyyy
-  }
-
-  static String formatTime(String timeString) {
-    DateTime time =
-        DateTime.parse("2000-01-01 $timeString").add(Duration(hours: 2));
-    return "${time.hour}:${time.minute.toString().padLeft(2, '0')}";
-  }
-
-  static Map<String, List<String>> manageGameResults(dynamic gameResults) {
-    // Split the string based on team names
-    List<String> parts = gameResults.split('<br><br>');
-    String homeScores = parts[0].split(':<br>')[1].trim();
-    String awayScores = parts[1].split(':<br>')[1].trim();
-
-    // Convert the scores into lists
-    List<String> homeQuarterScores = homeScores.split(' ');
-    List<String> awayQuarterScores = awayScores.split(' ');
-
-    Map<String, List<String>> list = {
-      parts[0].split("Quarters:<br>")[0].trim(): homeQuarterScores,
-      parts[1].split("Quarters:<br>")[0].trim(): awayQuarterScores,
-    };
-
-    return list;
   }
 }

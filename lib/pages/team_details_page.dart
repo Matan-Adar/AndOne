@@ -1,0 +1,214 @@
+import 'dart:ui';
+
+import 'package:and_one/helper/players_helper_functions.dart';
+import 'package:and_one/helper/team_backgrounds_colors.dart';
+import 'package:and_one/models/player.dart';
+import 'package:and_one/models/team.dart';
+import 'package:and_one/services/api_service.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:grouped_list/grouped_list.dart';
+
+class TeamDetailsPage extends StatelessWidget {
+  final String teamName;
+  const TeamDetailsPage({super.key, required this.teamName});
+
+  Future<Team> getTeamDetails() async {
+    Team team = await ApiService.getTeamDetailsFromApi(teamName);
+    print(team);
+    return team;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black87,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        foregroundColor: Colors.white,
+        systemOverlayStyle: SystemUiOverlayStyle(
+          statusBarBrightness: Brightness.dark,
+        ),
+      ),
+      body: FutureBuilder(
+        future: getTeamDetails(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.done) {
+            Team team = snapshot.data!;
+            return Stack(
+              children: [
+                Align(
+                  alignment: AlignmentDirectional(-1, -1.0),
+                  child: Container(
+                    height: 100,
+                    width: 100,
+                    decoration: BoxDecoration(
+                      color: TeamBackgroundsColors.colorFromHex(team.color1!),
+                    ),
+                  ),
+                ),
+                Align(
+                  alignment: AlignmentDirectional(1, -1),
+                  child: Container(
+                    height: 100,
+                    width: 100,
+                    decoration: BoxDecoration(
+                      color: TeamBackgroundsColors.colorFromHex(team.color2!),
+                    ),
+                  ),
+                ),
+                BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 100, sigmaY: 100),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Colors.transparent,
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: SizedBox(
+                    height: MediaQuery.of(context).size.height,
+                    width: MediaQuery.of(context).size.width,
+                    child: Column(
+                      children: [
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            children: [
+                              // team name
+                              Expanded(
+                                child: Center(
+                                  child: Text(
+                                    team.name,
+                                    style: TextStyle(
+                                      color: Colors.grey,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ),
+                              ),
+
+                              // img
+                              Expanded(
+                                child: Image.network(
+                                  team.badgeImg,
+                                  height: 60,
+                                ),
+                              ),
+
+                              // country
+                              Expanded(
+                                child: Text(
+                                  team.country,
+                                  style: TextStyle(
+                                    color: Colors.grey,
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        SizedBox(
+                          height: 30,
+                        ),
+
+                        // team players list *****************
+                        Expanded(
+                          child: GroupedListView<Player, String>(
+                            elements: PlayersHelperFunctions.SpursRoster,
+                            groupBy: (player) => player.position,
+                            groupSeparatorBuilder: (String position) => Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Center(
+                                child: Text(
+                                  position,
+                                  style: TextStyle(
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            itemBuilder: (context, Player player) => Container(
+                              height: 80,
+                              padding: EdgeInsets.all(8),
+                              margin: EdgeInsets.only(bottom: 10),
+                              decoration: BoxDecoration(
+                                color: Colors.indigo.shade900.withOpacity(0.5),
+                                borderRadius: BorderRadius.circular(25),
+                              ),
+                              child: Row(
+                                children: [
+                                  // img
+                                  Image.network(
+                                    player.image,
+                                    height: 40,
+                                  ),
+
+                                  SizedBox(
+                                    width: 10,
+                                  ),
+
+                                  // name
+                                  Text(
+                                    player.name,
+                                    style: TextStyle(
+                                      color: Colors.grey,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+
+                                  Spacer(),
+
+                                  Stack(
+                                    alignment: Alignment.center,
+                                    children: [
+                                      Image.asset(
+                                        "assets/images/JerseyIcon.png",
+                                        height: 50,
+                                        color: Colors.white,
+                                      ),
+                                      Text(
+                                        player.jerseyNumber,
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 16,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+
+                                  SizedBox(
+                                    width: 10,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            );
+          } else {
+            return Center(
+              child: CircularProgressIndicator(),
+            );
+          }
+        },
+      ),
+    );
+  }
+}

@@ -37,7 +37,7 @@ class PositionBackgroundTeamColor extends StatelessWidget {
         height: containerHeight,
         width: containerWidth,
         decoration: BoxDecoration(
-          shape: BoxShape.circle, // Make it a perfect circle
+          shape: BoxShape.circle,
           gradient: RadialGradient(
             colors: [
               teamColor.withOpacity(0.2),

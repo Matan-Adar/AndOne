@@ -2,8 +2,8 @@ import 'package:intl/intl.dart';
 
 class GameHelperFunctions {
   static String formatDate(String dateString, String dateFormat) {
-    DateTime date = DateTime.parse(dateString); // Convert to DateTime
-    return DateFormat(dateFormat).format(date); // Format to dd/MMM/yyyy
+    DateTime date = DateTime.parse(dateString);
+    return DateFormat(dateFormat).format(date);
   }
 
   static String formatTime(String timeString) {

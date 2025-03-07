@@ -15,7 +15,7 @@ class TeamDetailsPage extends StatelessWidget {
 
   Future<Team> getTeamDetails() async {
     Team team = await ApiService.getTeamDetailsFromApi(teamName);
-    print(team);
+    await ApiService.getReels(teamName);
     return team;
   }
 

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:and_one/helper/game_helper_functions.dart';
 import 'package:and_one/models/country.dart';
@@ -6,7 +7,10 @@ import 'package:and_one/models/league.dart';
 import 'package:and_one/models/game.dart';
 import 'package:and_one/models/player.dart';
 import 'package:and_one/models/team.dart';
+import 'package:and_one/models/custom_video.dart';
+import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 class ApiService {
   static Future getAllCountries() async {
@@ -252,6 +256,41 @@ class ApiService {
       }
     } catch (e) {
       print(e);
+    }
+  }
+
+  static Future<List<CustomVideo>> getReels(String teamName) async {
+    try {
+      var url = Uri.parse(
+          "https://serpapi.com/search.json?engine=google_videos&q=portland+trail+blazers+shorts&num=50&device=desktop&api_key=35d8d1d42e1a41edf1d95c41a294ecb647c52f1f7757d46231ba9062be7ad737");
+
+      var response = await http.get(url);
+
+      if (response.statusCode == 200) {
+        var data = jsonDecode(response.body);
+        var shortVideos = data["video_results"] as List;
+
+        // Filter out videos that don't contain "www.youtube.com" and then map
+        var filteredVideos = shortVideos.where((video) {
+          return video["displayed_link"].contains("www.youtube.com › watch") ||
+              video["displayed_link"].contains("www.youtube.com › shorts");
+        }).toList(); // Convert the filtered iterable to a list
+
+        return List<CustomVideo>.from(
+          filteredVideos.map((video) {
+            return CustomVideo(
+              title: video["title"],
+              videoUrl: video["link"],
+            );
+          }),
+        );
+      } else {
+        print("Error: ${response.statusCode} - ${response.body}");
+        return [];
+      }
+    } catch (e) {
+      print("Exception: $e");
+      return [];
     }
   }
 }

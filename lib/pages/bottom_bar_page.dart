@@ -1,3 +1,6 @@
+import 'package:and_one/pages/only_shorts_page.dart';
+import 'package:and_one/pages/shorts_page.dart';
+import 'package:and_one/pages/youtube_videos_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:and_one/controllers/bottom_bar_controller.dart';
@@ -10,6 +13,9 @@ class BottomBarPage extends StatelessWidget {
 
   final List<Widget> pages = [
     HomePage(),
+    ShortsPage(),
+    YoutubeVideosPage(),
+    OnlyShortsPage(),
     FavoritesPage(),
     SettingsPage(),
   ];
@@ -27,6 +33,13 @@ class BottomBarPage extends StatelessWidget {
             items: [
               BottomNavigationBarItem(
                   icon: Icon(Icons.scoreboard_rounded), label: "Home"),
+              BottomNavigationBarItem(
+                  icon: Icon(Icons.video_collection), label: "Reels"),
+              BottomNavigationBarItem(
+                  icon: Icon(Icons.ondemand_video_rounded),
+                  label: "Youtube Videos"),
+              BottomNavigationBarItem(
+                  icon: Icon(Icons.vibration_rounded), label: "Shorts"),
               BottomNavigationBarItem(
                   icon: Icon(Icons.star), label: "Favorites"),
               BottomNavigationBarItem(

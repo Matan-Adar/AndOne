@@ -1,9 +1,7 @@
 import 'package:and_one/components/game_details.dart';
 import 'package:and_one/components/team_column.dart';
 import 'package:and_one/models/game.dart';
-import 'package:and_one/pages/team_details_page.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
 class GameHeader extends StatelessWidget {
   const GameHeader({

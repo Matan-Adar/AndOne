@@ -2,19 +2,12 @@ import 'package:and_one/controllers/custom_search_controller.dart';
 import 'package:and_one/models/country.dart';
 import 'package:and_one/pages/bottom_bar_page.dart';
 import 'package:and_one/pages/leagues_page.dart';
-import 'package:and_one/services/api_service.dart';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_connect/http/src/utils/utils.dart';
 
 class CountriesPage extends StatelessWidget {
   CountriesPage({super.key});
-
-  // List<Country> countries = [];
-
-  // Future getCountries() async {
-  //   countries = await ApiService.getAllCountries();
-  // }
 
   final CustomSearchController controller = Get.put(CustomSearchController());
 

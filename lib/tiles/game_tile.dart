@@ -2,7 +2,6 @@ import 'package:and_one/components/game_header.dart';
 import 'package:and_one/components/position_background_team_color.dart';
 import 'package:and_one/models/game.dart';
 import 'package:and_one/pages/game_page.dart';
-import 'package:and_one/pages/team_details_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

@@ -2,6 +2,7 @@ import 'package:and_one/pages/bottom_bar_page.dart';
 import 'package:and_one/pages/on_boarding_page.dart';
 import 'package:flutter/material.dart';
 import 'package:device_preview/device_preview.dart';
+
 import 'package:get_storage/get_storage.dart';
 import 'package:get/get.dart';
 

@@ -1,7 +1,6 @@
 import 'package:and_one/models/country.dart';
 import 'package:and_one/models/league.dart';
 import 'package:and_one/pages/bottom_bar_page.dart';
-import 'package:and_one/pages/home_page.dart';
 import 'package:and_one/pages/teams_page.dart';
 import 'package:and_one/services/api_service.dart';
 import 'package:flutter/material.dart';
@@ -71,6 +70,5 @@ class LeaguesPage extends StatelessWidget {
             }
           }),
     );
-    ;
   }
 }

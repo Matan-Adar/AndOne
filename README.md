@@ -1,4 +1,4 @@
-# and_one
+# AndOne
 
 A new Flutter project.
 

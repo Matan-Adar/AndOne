@@ -7,7 +7,6 @@ import 'package:and_one/components/stats_comperasion_name_container.dart';
 import 'package:and_one/helper/players_helper_functions.dart';
 import 'package:and_one/models/game.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 class GamePage extends StatefulWidget {

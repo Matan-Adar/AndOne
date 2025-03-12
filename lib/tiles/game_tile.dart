@@ -13,7 +13,7 @@ class GameTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Get.to(GamePage(game: game));
+        Get.to(() => GamePage(game: game));
       },
       child: Container(
         padding: EdgeInsets.all(8),

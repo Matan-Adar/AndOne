@@ -1,5 +1,7 @@
 import 'package:and_one/components/reels_details_and_options.dart';
+import 'package:and_one/pages/bottom_bar_page.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 class YoutubeVideoTile extends StatefulWidget {
@@ -86,8 +88,31 @@ class _YoutubeVideoTileState extends State<YoutubeVideoTile> {
                 fit: StackFit.expand,
                 children: [
                   player,
+                  // Get back button
                   Positioned(
-                    top: 0,
+                    top: 20,
+                    left: 0,
+                    child: Container(
+                      height: 40,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Color.fromRGBO(255, 255, 255, 0.2),
+                      ),
+                      child: IconButton(
+                        onPressed: () {
+                          Get.off(() => BottomBarPage());
+                        },
+                        icon: Icon(
+                          Icons.arrow_back_rounded,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  // Mute button
+                  Positioned(
+                    top: 20,
                     right: 0,
                     child: Container(
                       height: 40,

@@ -1,6 +1,5 @@
 import 'package:and_one/models/player.dart';
 import 'package:and_one/models/team.dart';
-import 'package:and_one/services/api_service.dart';
 import 'package:flutter/material.dart';
 
 class PlayersPage extends StatelessWidget {
@@ -10,7 +9,7 @@ class PlayersPage extends StatelessWidget {
   List<Player> players = [];
 
   Future getPlayer() async {
-    players = await ApiService.getAllPlayersByTeam(team.name);
+    //players = await ApiService.getAllPlayersByTeam(team.name);
   }
 
   @override

@@ -1,5 +1,8 @@
+import 'package:and_one/pages/bottom_bar_page.dart';
+import 'package:and_one/pages/search_videos_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:video_player/video_player.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
@@ -92,8 +95,24 @@ class _SecondYoutubeVideoTileState extends State<SecondYoutubeVideoTile> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text("Title",
-              style: TextStyle(color: Colors.white, fontSize: 18)),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                "Title",
+                style: TextStyle(color: Colors.white, fontSize: 18),
+              ),
+              IconButton(
+                  onPressed: () {
+                    Get.off(() => BottomBarPage());
+                  },
+                  icon: Icon(
+                    Icons.close,
+                    size: 20,
+                    color: Colors.white,
+                  ))
+            ],
+          ),
           const SizedBox(height: 10),
           GestureDetector(
             onTap: () {

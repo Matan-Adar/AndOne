@@ -1,5 +1,5 @@
 class Player {
-  final String id;
+  final String? id;
   final String name;
   final String team;
   final dynamic image;

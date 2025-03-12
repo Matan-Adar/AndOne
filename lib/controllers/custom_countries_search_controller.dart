@@ -2,7 +2,7 @@ import 'package:and_one/models/country.dart';
 import 'package:and_one/services/api_service.dart';
 import 'package:get/get.dart';
 
-class CustomSearchController extends GetxController {
+class CustomCountriesSearchController extends GetxController {
   var allCountries = <Country>[].obs;
   var filteredCountries = <Country>[].obs;
 

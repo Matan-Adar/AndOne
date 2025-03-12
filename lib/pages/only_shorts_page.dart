@@ -5,10 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 class OnlyShortsPage extends StatelessWidget {
-  const OnlyShortsPage({super.key});
+  final String searchText;
+  final String videoType;
+  const OnlyShortsPage(
+      {super.key, required this.searchText, required this.videoType});
 
   Future<List<CustomVideo>> getVideos() async {
-    return await ApiService.getReels("");
+    return await ApiService.getVideosOrShorts(searchText, videoType);
   }
 
   @override

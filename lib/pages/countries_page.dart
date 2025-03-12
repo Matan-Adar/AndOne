@@ -1,4 +1,4 @@
-import 'package:and_one/controllers/custom_search_controller.dart';
+import 'package:and_one/controllers/custom_countries_search_controller.dart';
 import 'package:and_one/models/country.dart';
 import 'package:and_one/pages/bottom_bar_page.dart';
 import 'package:and_one/pages/leagues_page.dart';
@@ -9,7 +9,8 @@ import 'package:get/get.dart';
 class CountriesPage extends StatelessWidget {
   CountriesPage({super.key});
 
-  final CustomSearchController controller = Get.put(CustomSearchController());
+  final CustomCountriesSearchController controller =
+      Get.put(CustomCountriesSearchController());
 
   @override
   Widget build(BuildContext context) {

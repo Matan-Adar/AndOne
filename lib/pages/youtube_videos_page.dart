@@ -1,16 +1,17 @@
 import 'package:and_one/models/custom_video.dart';
 import 'package:and_one/services/api_service.dart';
 import 'package:and_one/tiles/second_yotube_video_tile.dart';
-import 'package:and_one/tiles/youtube_video_tile.dart';
-import 'package:card_swiper/card_swiper.dart';
 import 'package:flutter/material.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 class YoutubeVideosPage extends StatelessWidget {
-  const YoutubeVideosPage({super.key});
+  final String searchText;
+  final String videoType;
+  const YoutubeVideosPage(
+      {super.key, required this.searchText, required this.videoType});
 
   Future<List<CustomVideo>> getVideos() async {
-    return await ApiService.getReels("");
+    return await ApiService.getVideosOrShorts(searchText, videoType);
   }
 
   @override

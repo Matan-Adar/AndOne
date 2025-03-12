@@ -150,40 +150,114 @@ class ApiService {
     }
   }
 
-  static const String apiKey = "9035a11c-cbd2-434f-a574-cd296c82f279";
+  // static const String apiKey = "9035a11c-cbd2-434f-a574-cd296c82f279";
 
-  static Future<List<Player>> getAllPlayersByTeam(String teamName) async {
+  // static Future<List<Player>> getAllPlayersByTeam(String teamName) async {
+  //   List<Player> allPlayers = [];
+  //   String? nextCursor = "1";
+  //   String? teamId = getTeamId[teamName];
+
+  //   try {
+  //     //while (nextCursor != null) {
+  //     var url =
+  //         "https://api.balldontlie.io/v1/players?team_ids[]=$teamId&cursor=$nextCursor&per_page=50";
+  //     var response = await http.get(
+  //       Uri.parse(url),
+  //       headers: {
+  //         "Authorization": apiKey,
+  //         "Accept": "application/json",
+  //       },
+  //     );
+
+  //     if (response.statusCode == 200) {
+  //       var data = jsonDecode(response.body);
+  //       var playerList = data["data"] as List;
+
+  //       for (var player in playerList) {
+  //         print(
+  //             "Player name is: ${player["first_name"]} ${player["last_name"]}");
+  //         var secondResponse = await http.get(Uri.parse(
+  //             "https://www.thesportsdb.com/api/v1/json/3/searchplayers.php?p=${player["first_name"]} ${player["last_name"]}"));
+
+  //         if (secondResponse.statusCode == 200) {
+  //           var secondData = jsonDecode(secondResponse.body)["player"];
+  //           print(secondData);
+  //           if (secondData != null && secondData.isNotEmpty) {
+  //             var playerInfo = secondData[0]; // First match from API
+
+  //             allPlayers.add(Player(
+  //               id: playerInfo["idPlayer"],
+  //               name: playerInfo["strPlayer"],
+  //               image: playerInfo["strCutout"] == ""
+  //                   ? playerInfo["strstrThumb"]
+  //                   : playerInfo["strCutout"],
+  //               team: playerInfo["strTeam"],
+  //               born: playerInfo["dateBorn"] ?? "",
+  //               position: playerInfo["strPosition"] ?? "",
+  //               jerseyNumber: playerInfo["strNumber"] ?? "",
+  //               height: player["strHeight"] ?? "",
+  //               weight: player["strWeight"] ?? "",
+  //             ));
+  //           }
+  //         }
+  //       }
+
+  //       // allPlayers.addAll(playerList.map((player) => Player(
+  //       //       id: player["id"],
+  //       //       name: "${player["first_name"]} ${player["last_name"]}",
+  //       //     )));
+
+  //       // Convert next_cursor to String safely
+  //       //nextCursor = data["meta"]["next_cursor"]?.toString();
+  //     } else {
+  //       print("Error: ${response.statusCode}");
+  //       //break;
+  //     }
+  //     //}
+  //   } catch (e) {
+  //     print("Error fetching players: $e");
+  //   }
+
+  //   return allPlayers;
+  // }
+
+  static Future<List<Player>> getAllPlayersByTeamTest(String teamName) async {
     List<Player> allPlayers = [];
-    String? nextCursor = "1";
-    String? teamId = getTeamId[teamName];
 
     try {
-      //while (nextCursor != null) {
       var url =
-          "https://api.balldontlie.io/v1/players?team_ids[]=$teamId&cursor=$nextCursor&per_page=50";
+          "https://serpapi.com/search.json?engine=google&q=$teamName+roster&device=desktop&api_key=35d8d1d42e1a41edf1d95c41a294ecb647c52f1f7757d46231ba9062be7ad737";
+
       var response = await http.get(
         Uri.parse(url),
-        headers: {
-          "Authorization": apiKey,
-          "Accept": "application/json",
-        },
       );
 
       if (response.statusCode == 200) {
         var data = jsonDecode(response.body);
-        var playerList = data["data"] as List;
+        var playerList = data["knowledge_graph"]["players"] as List;
 
         for (var player in playerList) {
-          print(
-              "Player name is: ${player["first_name"]} ${player["last_name"]}");
+          print("Player name is: ${player["name"]}");
           var secondResponse = await http.get(Uri.parse(
-              "https://www.thesportsdb.com/api/v1/json/3/searchplayers.php?p=${player["first_name"]} ${player["last_name"]}"));
+              "https://www.thesportsdb.com/api/v1/json/3/searchplayers.php?p=${player["name"]}"));
 
           if (secondResponse.statusCode == 200) {
             var secondData = jsonDecode(secondResponse.body)["player"];
+
             print(secondData);
+
             if (secondData != null && secondData.isNotEmpty) {
-              var playerInfo = secondData[0]; // First match from API
+              var playerInfo;
+              if (secondData.length > 1) {
+                playerInfo = secondData.firstWhere(
+                  (p) =>
+                      (p["strTeam"] as String?)?.toLowerCase() ==
+                      teamName.toLowerCase(),
+                  orElse: () => null,
+                );
+              } else {
+                playerInfo = secondData[0];
+              }
 
               allPlayers.add(Player(
                 id: playerInfo["idPlayer"],
@@ -198,27 +272,62 @@ class ApiService {
                 height: player["strHeight"] ?? "",
                 weight: player["strWeight"] ?? "",
               ));
+            } else {
+              // sportBD dont have the player data => secondData is null
+              //allPlayers.add(Player(id: id, name: name, team: team, image: image, born: born, position: position, jerseyNumber: jerseyNumber, height: height, weight: weight))
             }
           }
         }
-
-        // allPlayers.addAll(playerList.map((player) => Player(
-        //       id: player["id"],
-        //       name: "${player["first_name"]} ${player["last_name"]}",
-        //     )));
-
-        // Convert next_cursor to String safely
-        //nextCursor = data["meta"]["next_cursor"]?.toString();
       } else {
         print("Error: ${response.statusCode}");
-        //break;
       }
-      //}
     } catch (e) {
       print("Error fetching players: $e");
     }
 
     return allPlayers;
+  }
+
+  static Future getPlayerData(String playerName) async {
+    try {
+      var response = await http.get(Uri.parse(
+          "https://www.thesportsdb.com/api/v1/json/3/searchplayers.php?p=$playerName"));
+
+      if (response.statusCode == 200) {
+        var data = jsonDecode(response.body)["player"];
+
+        if (data != null && data.isNotEmpty) {
+          var matchingPlayers = data
+              .where(
+                (p) =>
+                    (p["strSport"] as String?)?.toLowerCase() == "basketball",
+              )
+              .toList();
+
+          var playerInfo = matchingPlayers.isNotEmpty
+              ? matchingPlayers.first
+              : data[0]; // Default to first if no basketball match
+
+          return Player(
+            id: playerInfo["idPlayer"],
+            name: playerInfo["strPlayer"],
+            image: playerInfo["strCutout"] == ""
+                ? playerInfo["strstrThumb"]
+                : playerInfo["strCutout"],
+            team: playerInfo["strTeam"],
+            born: playerInfo["dateBorn"] ?? "",
+            position: playerInfo["strPosition"] ?? "",
+            jerseyNumber: playerInfo["strNumber"] ?? "",
+            height: playerInfo["strHeight"] ?? "",
+            weight: playerInfo["strWeight"] ?? "",
+          );
+        }
+      } else {
+        print("Error: ${response.statusCode}");
+      }
+    } catch (e) {
+      print("Error fetching players: $e");
+    }
   }
 
   static Future getLast5GamesByTeamDataFromApi(String teamId) async {
@@ -259,10 +368,11 @@ class ApiService {
     }
   }
 
-  static Future<List<CustomVideo>> getReels(String teamName) async {
+  static Future<List<CustomVideo>> getVideosOrShorts(
+      String searchName, String videoType) async {
     try {
       var url = Uri.parse(
-          "https://serpapi.com/search.json?engine=google_videos&q=portland+trail+blazers+shorts&num=50&device=desktop&api_key=35d8d1d42e1a41edf1d95c41a294ecb647c52f1f7757d46231ba9062be7ad737");
+          "https://serpapi.com/search.json?engine=google_videos&q=$searchName+${videoType}&num=50&device=desktop&api_key=35d8d1d42e1a41edf1d95c41a294ecb647c52f1f7757d46231ba9062be7ad737");
 
       var response = await http.get(url);
 
